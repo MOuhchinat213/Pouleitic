@@ -1,6 +1,6 @@
 Jeu de politique entre animaux. 
 
-Le président n'est plus, et les ministres doivent se battre pour gagner la confiance des gens et prendre le pouvoir.
+Dans une ferme nouvellement indépendantes, les poules ministres doivent se battre pour gagner la confiance des gens et prendre le pouvoir.
 
 sondages limités par unité de temps
 salle de réunion pour les réunions globales et bureau personnel pour chaque ministre
