@@ -1,0 +1,27 @@
+Jeu de politique entre animaux. 
+
+Le président n'est plus, et les ministres doivent se battre pour gagner la confiance des gens et prendre le pouvoir.
+
+sondages limités par unité de temps
+salle de réunion pour les réunions globales et bureau personnel pour chaque ministre
+
+persos tous des poules qui doivent gagner la confiance de chaque groupe d'animaux pour se hisser au pouvoir.
+perso qui devient president devient un coq
+possibilité d'alliances
+taches pour avoir de la confiance/du budget/ améliorer la ferme/ impacter les autre
+style among us avec 
+minigames?
+confiance+bonheur?
+phase libre/phase de réunion
+phase libre : toutes les actions possibles sur la map (interaction avec les gens, avec les politiques, activités illégalles)
+phase de réunion : vote du public a chaque fois? acception de lois, débats, les gens les plus appreciés ont l'avantage sur le vote des lois
+
+chaque ministre a sa win condition
+
+indees taches :
+conflits entre especes a gérer
+
+Mode de jeu among us? (un ministre dont le but est de faire la révolution sans etre destitué)
+
+valentin/alex design
+momo/moi code
