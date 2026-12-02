@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 lookInput;
     private CharacterController controller;
-    public Transform cameraPivot;
+    // public Transform cameraPivot;
 
     private float yVelocity;
     private float xRotation = 0f;
@@ -47,7 +47,8 @@ public class PlayerController : MonoBehaviour
 
         yRotation += lookInput.x * mouseSensitivity;
 
-        cameraPivot.localRotation = Quaternion.Euler(0f, yRotation, xRotation);
+        // cameraPivot.localRotation = Quaternion.Euler(0f, yRotation, xRotation);
+        transform.Rotate(Vector3.up * lookInput.x * mouseSensitivity);
     }
 
     public void OnMoveInput(InputAction.CallbackContext context)
