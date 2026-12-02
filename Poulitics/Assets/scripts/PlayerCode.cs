@@ -1,52 +1,40 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
     public float speed = 5f;
-    public float mouseSensitivity = 2f;
-    public Transform cameraPivot;
-
-    private CharacterController controller;
-
+    public float mouseSensitivity = 1f;
     private Vector2 moveInput;
     private Vector2 lookInput;
+    private CharacterController controller;
+    public Transform cameraPivot;
 
     private float yVelocity;
     private float xRotation = 0f;
+    private float yRotation = 0f;
 
-    void Awake()
+    void Start()
     {
         controller = GetComponent<CharacterController>();
     }
 
     void Update()
     {
-        HandleMovement();
         HandleLook();
-    }
-
-    public void OnMove(InputAction.CallbackContext context)
-    {
-        moveInput = context.ReadValue<Vector2>();
-    }
-
-    public void OnLook(InputAction.CallbackContext context)
-    {
-        lookInput = context.ReadValue<Vector2>();
+        HandleMovement();
     }
 
     private void HandleMovement()
     {
-        Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
-
         if (controller.isGrounded && yVelocity < 0)
             yVelocity = -2f;
 
         yVelocity += -9.81f * Time.deltaTime;
 
-        Vector3 velocity = move * speed;
+        Vector3 velocity = (transform.right * moveInput.x + transform.forward * moveInput.y) * speed;
         velocity.y = yVelocity;
 
         controller.Move(velocity * Time.deltaTime);
@@ -54,13 +42,22 @@ public class PlayerController : MonoBehaviour
 
     private void HandleLook()
     {
-        float mouseX = lookInput.x * mouseSensitivity;
-        float mouseY = lookInput.y * mouseSensitivity;
-
-        xRotation -= mouseY;
+        xRotation -= lookInput.y * mouseSensitivity;
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
-        cameraPivot.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        transform.Rotate(Vector3.up * mouseX);
+        yRotation += lookInput.x * mouseSensitivity;
+
+        cameraPivot.localRotation = Quaternion.Euler(0f, yRotation, xRotation);
     }
+
+    public void OnMoveInput(InputAction.CallbackContext context)
+    {
+        moveInput = context.ReadValue<Vector2>();
+    }
+
+    public void OnLookInput(InputAction.CallbackContext context)
+    {
+        lookInput = context.ReadValue<Vector2>();
+    }
+
 }
